@@ -1,69 +1,10 @@
-<html><head></head><body>
-<h1>What happens when a user calls the API</h1>
-<p>This page follows one question from the search bar to the database and back. It names the file, the function, and the request that runs at every hop. Use it when you need to find where something happens in the code, or when a request fails and you need to know which hop broke.</p>
-<p>For the big picture, read <a href="https://claude.ai/chat/HOW_THE_APP_WORKS.md">How the app works</a> first. Ports and startup commands are in <a href="https://claude.ai/chat/HOW_THE_APP_SERVERS_WORK.md">How the app servers work</a>, and the checks are in <a href="https://claude.ai/chat/HOW_TO_VERIFY_SERVERS.md">How to verify the servers</a>.</p>
-<p>Last checked against the code: <code>&lt;2026-10-18&gt;</code>, commit <code>&lt;COMMIT TBD (IN CODE REVIEW)gt;</code>.</p>
-<h2>The short version</h2>
-<p>One question makes six hops. The search bar calls <code>POST /search</code> on the backend. The backend calls <code>POST /ask</code> on the AI server. The AI server runs <code>explorer_graph</code>, and the <code>run_query</code> step calls the <code>query</code> tool on the database MCP server at <code>/mcp</code>. The rows come back to the AI server, which writes one result sentence. That sentence goes back through the backend to the search bar.</p>
-<p>The <code>path</code> list on the final response shows every hop. A complete path is <code>ui</code>, <code>backend</code>, <code>ai</code>, <code>database</code>, <code>ai</code>, <code>backend</code>, <code>ui</code>. If the path stops early, the last name in the list tells you the last app that worked.</p>
-<pre><code class="language-mermaid">sequenceDiagram
-    actor You
-    participant Search as Search bar :8000
-    participant Backend as Backend :8001
-    participant AI as AI server :8002
-    participant DB as Database :8003
-
-    You-&gt;&gt;Search: 1. Submit a question
-    Search-&gt;&gt;Backend: 2. POST /search, path adds ui
-    Backend-&gt;&gt;AI: 3. POST /ask, path adds backend
-    AI-&gt;&gt;AI: 4. explorer_graph runs
-    AI-&gt;&gt;DB: 5. MCP query tool, path adds ai
-    DB--&gt;&gt;AI: 6. Matching rows, path adds database
-    AI--&gt;&gt;Backend: 7. Result sentence, path adds ai
-    Backend--&gt;&gt;Search: 8. Same result, path adds backend
-    Search--&gt;&gt;You: 9. Same result, path adds ui
-</code></pre>
-<h2>Where the code lives</h2>
-
-Step | App | Port | File | Function or handler
--- | -- | -- | -- | --
-1 | Search bar | 8000 | src/data_explorer_agents/ui/app.py | onSubmit handler
-2 | Search bar | 8000 | src/data_explorer_agents/ui/app.py/ | function that calls POST /search
-3 | Backend | 8001 | src/data_explorer_agents/backend/app.py | POST /search handler
-4 | AI server | 8002 | src/data_explorer_agents/ai/app.py | POST /ask handler
-4 | AI server | 8002 | src/data_explorer_agents/ai/prompts.py | explorer_graph
-5 | AI server | 8002 | src/data_explorer_agents/ai/agents.py | run_query
-6 | Database | 8003 | src/data_explorer_agents/db/app.py | query tool
-7–9 | All |   | Same files as above | Return values of the same handlers
-
-
-<p>Error responses: Once we figure out how to handle errors we should list what each app returns on failure, for example the status code and body.</p>
-<h2>Trace a request yourself</h2>
-<p>Send a question straight to the backend and read the path:</p>
-<pre><code class="language-bash">curl -s -X POST http://localhost:8001/search \
-  -H "Content-Type: application/json" \
-  -d '{"question": "&lt;example question&gt;"}'
-</code></pre>
-<p>To skip the backend and test the AI server alone:</p>
-<pre><code class="language-bash">curl -s -X POST http://localhost:8002/ask \
-  -H "Content-Type: application/json" \
-  -d '{"question": "&lt;example question&gt;", "path": ["ui", "backend"]}'
-</code></pre>
-<p>Logs: TODO, where each app writes its logs and what line to look for at each step.</p>
-<h2>Related docs</h2>
-<ul>
-<li><a href="https://claude.ai/chat/HOW_THE_APP_WORKS.md">How the app works</a></li>
-<li><a href="https://claude.ai/chat/HOW_THE_APP_SERVERS_WORK.md">How the app servers work</a></li>
-<li><a href="https://claude.ai/chat/HOW_TO_VERIFY_SERVERS.md">How to verify the servers</a></li>
-</ul></body></html>
-
 # What happens when a user calls the API
 
 This page follows one question from the search bar to the database and back. It names the file, the function, and the request that runs at every hop. Use it when you need to find where something happens in the code, or when a request fails and you need to know which hop broke.
 
 For the big picture, read [[How the app works](https://claude.ai/chat/HOW_THE_APP_WORKS.md)](HOW_THE_APP_WORKS.md) first. Ports and startup commands are in [[How the app servers work](https://claude.ai/chat/HOW_THE_APP_SERVERS_WORK.md)](HOW_THE_APP_SERVERS_WORK.md), and the checks are in [[How to verify the servers](https://claude.ai/chat/HOW_TO_VERIFY_SERVERS.md)](HOW_TO_VERIFY_SERVERS.md).
 
-Last checked against the code: `<YYYY-MM-DD>`, commit `<COMMIT_SHA>`.
+Last checked against the code: `<2026-19->`, commit `<COMMIT TBD (CURRENTLY IN CODE REVIEW)>`.
 
 ## The short version
 
