@@ -27,13 +27,13 @@
 
 Step | App | Port | File | Function or handler
 -- | -- | -- | -- | --
-1 | Search bar | 8000 | <src/data_explorer_agents/ui/__init__.py> | <onSubmit handler>
-2 | Search bar | 8000 | <src/data_explorer_agents/ui/app.py/> | <function that calls POST /search>
-3 | Backend | 8001 | <src/data_explorer_agents/backend/__init__.py> | <POST /search handler>
-4 | AI server | 8002 | <src/data_explorer_agents/ai/app.py> | <POST /ask handler>
-4 | AI server | 8002 | <src/data_explorer_agents/ai/prompts.py> | explorer_graph
-5 | AI server | 8002 | <src/data_explorer_agents/ai/agents.py> | run_query
-6 | Database | 8003 | <src/data_explorer_agents/db/app.py> | query tool
+1 | Search bar | 8000 | src/data_explorer_agents/ui/app.py | onSubmit handler
+2 | Search bar | 8000 | src/data_explorer_agents/ui/app.py/ | function that calls POST /search
+3 | Backend | 8001 | src/data_explorer_agents/backend/app.py | POST /search handler
+4 | AI server | 8002 | src/data_explorer_agents/ai/app.py | POST /ask handler
+4 | AI server | 8002 | src/data_explorer_agents/ai/prompts.py | explorer_graph
+5 | AI server | 8002 | src/data_explorer_agents/ai/agents.py | run_query
+6 | Database | 8003 | src/data_explorer_agents/db/app.py | query tool
 7–9 | All |   | Same files as above | Return values of the same handlers
 
 
