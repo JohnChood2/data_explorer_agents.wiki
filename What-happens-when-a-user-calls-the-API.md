@@ -33,15 +33,15 @@ sequenceDiagram
 
 ## Where the code lives
 
-| Step | App | Port | File | Function or handler |
-|------|-----|------|------|---------------------|
-| 1 | Search bar | 8000 | `<ui/path/to/file>` | `<onSubmit handler>` |
-| 2 | Search bar | 8000 | `<ui/path/to/api_client>` | `<function that calls POST /search>` |
-| 3 | Backend | 8001 | `<backend/path/to/routes>` | `<POST /search handler>` |
-| 4 | AI server | 8002 | `<ai/path/to/routes>` | `<POST /ask handler>` |
-| 4 | AI server | 8002 | `<ai/path/to/graph>` | `explorer_graph` |
-| 5 | AI server | 8002 | `<ai/path/to/mcp_client>` | `run_query` |
-| 6 | Database | 8003 | `<db/path/to/mcp_server>` | `query` tool |
+| Step | App | Port | File |
+|------|-----|------|------|
+| 1 | Search bar | 8000 | `src/data_explorer_agents/ui/app.py` |
+| 2 | Search bar | 8000 | `src/data_explorer_agents/ui/app.py` | 
+| 3 | Backend | 8001 | `src/data_explorer_agents/backend/app.py` |
+| 4 | AI server | 8002 | `src/data_explorer_agents/ai/app.py` | 
+| 4 | AI server | 8002 | `src/data_explorer_agents/agents.py` | 
+| 5 | AI server | 8002 | `src/data_explorer_agents/agents.py` | 
+| 6 | Database | 8003 | `src/data_explorer_agents/database/app.py` |
 | 7–9 | All | | Same files as above | Return values of the same handlers |
 
 ## Step by step
@@ -51,7 +51,6 @@ sequenceDiagram
 The search bar page on port 8000 reads the text from the input and starts the request.
 
 - File: `<ui/path/to/file>`
-- Function: `<onSubmit handler>`
 - What it does: TODO, for example "trims the text and blocks empty questions."
 - What it calls next: `<api client function>` in step 2.
 
@@ -60,7 +59,6 @@ The search bar page on port 8000 reads the text from the input and starts the re
 The search bar adds `ui` to `path` and sends the question to the backend.
 
 - File: `<ui/path/to/api_client>`
-- Function: `<function name>`
 - Request: `POST http://localhost:8001/search`
 
 ```json
