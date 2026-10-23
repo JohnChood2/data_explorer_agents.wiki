@@ -2,7 +2,7 @@
 <h1>What happens when a user calls the API</h1>
 <p>This page follows one question from the search bar to the database and back. It names the file, the function, and the request that runs at every hop. Use it when you need to find where something happens in the code, or when a request fails and you need to know which hop broke.</p>
 <p>For the big picture, read <a href="https://claude.ai/chat/HOW_THE_APP_WORKS.md">How the app works</a> first. Ports and startup commands are in <a href="https://claude.ai/chat/HOW_THE_APP_SERVERS_WORK.md">How the app servers work</a>, and the checks are in <a href="https://claude.ai/chat/HOW_TO_VERIFY_SERVERS.md">How to verify the servers</a>.</p>
-<p>Last checked against the code: <code>&lt;YYYY-MM-DD&gt;</code>, commit <code>&lt;COMMIT_SHA&gt;</code>.</p>
+<p>Last checked against the code: <code>&lt;2026-10-18&gt;</code>, commit <code>&lt;COMMIT TBD (IN CODE REVIEW)gt;</code>.</p>
 <h2>The short version</h2>
 <p>One question makes six hops. The search bar calls <code>POST /search</code> on the backend. The backend calls <code>POST /ask</code> on the AI server. The AI server runs <code>explorer_graph</code>, and the <code>run_query</code> step calls the <code>query</code> tool on the database MCP server at <code>/mcp</code>. The rows come back to the AI server, which writes one result sentence. That sentence goes back through the backend to the search bar.</p>
 <p>The <code>path</code> list on the final response shows every hop. A complete path is <code>ui</code>, <code>backend</code>, <code>ai</code>, <code>database</code>, <code>ai</code>, <code>backend</code>, <code>ui</code>. If the path stops early, the last name in the list tells you the last app that worked.</p>
