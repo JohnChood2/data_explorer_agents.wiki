@@ -37,7 +37,7 @@ Step | App | Port | File | Function or handler
 7–9 | All |   | Same files as above | Return values of the same handlers
 
 
-<p>Error responses: TODO, list what each app returns on failure, for example the status code and body.</p>
+<p>Error responses: Once we figure out how to handle errors we should list what each app returns on failure, for example the status code and body.</p>
 <h2>Trace a request yourself</h2>
 <p>Send a question straight to the backend and read the path:</p>
 <pre><code class="language-bash">curl -s -X POST http://localhost:8001/search \
@@ -55,14 +55,7 @@ Step | App | Port | File | Function or handler
 <li><a href="https://claude.ai/chat/HOW_THE_APP_WORKS.md">How the app works</a></li>
 <li><a href="https://claude.ai/chat/HOW_THE_APP_SERVERS_WORK.md">How the app servers work</a></li>
 <li><a href="https://claude.ai/chat/HOW_TO_VERIFY_SERVERS.md">How to verify the servers</a></li>
-</ul></body></html><!--
-HOW TO USE THIS TEMPLATE
-- Replace every <ANGLE_BRACKET> placeholder with the real value from your code.
-- Search for "TODO" to find every spot that still needs filling in.
-- Keep the step numbers. Each step is one hop, and the numbers match the diagram.
-- When the code changes, update the step that changed and the "Last checked" line.
-- Delete this comment block when you are done.
--->
+</ul></body></html>
 
 # What happens when a user calls the API
 
